@@ -13,6 +13,17 @@ Domains=~.
 sudo systemctl restart systemd-resolved
 ```
 ---
+## مشاهده میزان ریسورس سرور:
+```bash
+
+```
+awk -v cores="$(nproc)" '/MemTotal/{t=$2}/MemAvailable/{a=$2}END{
+  printf "CPU  | کل: %-2d هسته      | مصرف: %-6s (%.1f%%) | آزاد: %-6s (%.1f%%)\n", cores, cpu_u"%", 100-cpu_i, cpu_i"%", cpu_i
+  printf "RAM  | کل: %-5.2f GB     | مصرف: %-5.2f GB (%.1f%%) | آزاد: %-5.2f GB (%.1f%%)\n", t/1024/1024, (t-a)/1024/1024, ((t-a)/t)*100, a/1024/1024, (a/t)*100
+}' cpu_u="$(top -bn1 | grep 'Cpu(s)' | awk '{print 100-$8}')" \
+   cpu_i="$(top -bn1 | grep 'Cpu(s)' | awk '{print $8}')" /proc/meminfo && \
+df -h / | awk 'NR==2{printf "Disk | کل: %-7s     | مصرف: %-7s (%s) | آزاد: %-7s (%s) (روت /)\n", $2, $3, $5, $4, 100-int($5)"%"}'
+---
 ## دانلود پکیج‌های نوگت
 ### روش اول:
 ```bash
