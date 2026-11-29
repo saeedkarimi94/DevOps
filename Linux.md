@@ -94,6 +94,6 @@ deb-src http://192.168.57.50:8081/repository/ubuntu-security-proxy/ jammy main u
 deb [trusted=yes] http://192.168.57.50:8081/repository/docker-apt-proxy-ubuntu/ jammy stable
 `
 - نکته:‌ این برای توزیع ubuntu لینوکس و jammy می‌باشد درصورتی که توزیع متفاوت اسن باید تغییر کند.
-- `ضمناً برای درست استفاده شدن این سورس لیست باید یک certificate به نام rootCA.crt اضافه کنیم به سرور و در مسیر /usr/local/share/ca-certificates میریزیم و بعد از آن دستور sudo update-ca-certificates رو میزنیم `
+- ضمناً برای درست استفاده شدن این سورس لیست باید یک certificate به نام rootCA.crt اضافه کنیم به سرور و در مسیر /usr/local/share/ca-certificates میریزیم و بعد از آن دستور sudo update-ca-certificates رو میزنیم
 
 ---
