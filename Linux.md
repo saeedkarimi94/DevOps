@@ -81,5 +81,19 @@ vim Nuget.config
 ```bash
 dotnet nuget push "*.nupkg" -k a0e46a9c-7a15-32ac-83c4-4005d39b60d5 -s http://192.168.57.50:8081/repository/nuget-hosted/ --skip-duplicate --configfile Nuget.config
 ```
+## اتصال سرور لینوکسی به نکسوز
+```bash
+sud o vim /etc/apt/sources.list 
+```
+`deb (Nexusaddress:port(192.168.57.50:8081))/repository/ubuntu-proxy/ jammy main universe restricted multiverse
+deb http://192.168.57.50:8081/repository/ubuntu-proxy/ jammy-updates main universe restricted multiverse
+deb-src http://192.168.57.50:8081/repository/ubuntu-proxy/ jammy main universe restricted multiverse
+deb http://192.168.57.50:8081/repository/ubuntu-security-proxy/ jammy main universe restricted multiverse
+deb http://192.168.57.50:8081/repository/ubuntu-security-proxy/ jammy-updates main universe restricted multiverse
+deb-src http://192.168.57.50:8081/repository/ubuntu-security-proxy/ jammy main universe restricted multiverse
+deb [trusted=yes] http://192.168.57.50:8081/repository/docker-apt-proxy-ubuntu/ jammy stable
+`
+- نکته:‌ این برای توزیع ubuntu لینوکس و jammy می‌باشد درصورتی که توزیع متفاوت اسن باید تغییر کند.
+- `ضمناً برای درست استفاده شدن این سورس لیست باید یک certificate به نام rootCA.crt اضافه کنیم به سرور و در مسیر /usr/local/share/ca-certificates میریزیم و بعد از آن دستور sudo update-ca-certificates رو میزنیم `
 
 ---
